@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Karnadhar — Declarative YAML Cloud Orchestration</title>
+  <meta name="description"
+    content="Declare cloud infrastructure in flat YAML, reconcile live cloud APIs, and record plain CSV audit ledgers." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 3.5rem;
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.9rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+      font-weight: 600;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .install-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      position: relative;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .install-box code {
+      display: block;
+      color: #e2e8f0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .pane {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .pane-header {
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pane pre {
+      padding: 1.15rem;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: #cbd5e1;
+    }
+
+    .plus {
+      color: var(--green);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="logo" href="/">karnadhar<span>.dev</span></a>
+    <nav>
+      <a href="https://docs.karnadhar.dev">Documentation</a>
+      <a href="https://github.com/adu013/karnadhar-providers">Providers</a>
+      <a href="https://github.com/adu013/karnadhar">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="badge">Apache 2.0 · Cloud Provider Plugins · YAML Manifest</span>
+    <h1>Declarative YAML orchestration backed by live cloud truth and CSV audit ledgers.</h1>
+    <p class="subtitle">Skip noisy DSL boilerplate. Declare stacks in clean files, preview live cloud diffs, and record
+      every change in plain CSV audit ledgers.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://docs.karnadhar.dev">Read the Docs</a>
+      <a class="btn-secondary" href="https://github.com/adu013/karnadhar">View on GitHub</a>
+    </div>
+    <div class="install-box">
+      <button class="copy-btn" onclick="copyInstall(this)">Copy</button>
+      <code id="install-cmd">go install github.com/adu013/karnadhar@latest
+karnadhar plugin install aws
+karnadhar init && karnadhar plan</code>
+    </div>
+  </section>
+
+  <section class="preview-grid">
+    <div class="pane">
+      <div class="pane-header"><span>stack.kd.yaml</span><span>YAML</span></div>
+      <pre>kind: VPC
+name: app-network
+spec:
+  cidrBlock: 10.0.0.0/16
+---
+kind: Subnet
+name: app-public-a
+spec:
+  vpcId: "${VPC.app-network.id}"
+  cidrBlock: 10.0.1.0/24</pre>
+    </div>
+    <div class="pane">
+      <div class="pane-header"><span>terminal</span><span>karnadhar plan</span></div>
+      <pre>$ karnadhar plan
+  <span class="plus">[+]</span> VPC/app-network (10.0.0.0/16)
+  <span class="plus">[+]</span> Subnet/app-public-a (10.0.1.0/24)
+
+Plan: 2 change(s) to apply.
+
+$ karnadhar migrate
+  [CREATE] VPC/app-network -> vpc-09a1b2c3
+  [CREATE] Subnet/app-public-a -> subnet-04d5e6f7
+Migration 20261230152200 applied!</pre>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>AI-Editor Ready</h3>
+      <p>Scaffolds <code>AGENTS.md</code> and optional <code>.cursorrules</code> so Cursor, Claude Code, and Copilot
+        generate valid manifests without guesswork.</p>
+    </div>
+    <div class="card">
+      <h3>CSV Audit Ledgers</h3>
+      <p>Every migration writes plain-text update, snapshot, and SHA-256 checksum CSV logs that work seamlessly in Git
+        and compliance reviews.</p>
+    </div>
+    <div class="card">
+      <h3>Zero-Config Locking</h3>
+      <p>Automatically provisions encrypted S3 state buckets and prevents concurrent deploys using atomic conditional
+        writes.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; Karnadhar (2026) — Open-Source Infrastructure-as-Code</span>
+    <div>
+      <a href="https://docs.karnadhar.dev">Docs</a> ·
+      <a href="https://github.com/adu013/karnadhar">GitHub</a> ·
+      <a href="https://github.com/adu013/karnadhar/blob/main/LICENSE">Apache 2.0</a>
+    </div>
+  </footer>
+
+  <script>
+    function copyInstall(btn) {
+      const text = document.getElementById("install-cmd").innerText;
+      navigator.clipboard.writeText(text);
+      btn.innerText = "Copied!";
+      setTimeout(() => (btn.innerText = "Copy"), 1500);
+    }
+  </script>
+</body>
+
+</html>
