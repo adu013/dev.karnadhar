@@ -1,0 +1,13 @@
+# Python & Zensical build artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+site/
+.cache/
+
+# OS & Editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
